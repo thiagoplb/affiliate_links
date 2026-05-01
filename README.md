@@ -1,6 +1,6 @@
 # AfilliateCode
 
-Python toolkit that converts Brazilian e-commerce product links into affiliate links through a unified interface. Supports Amazon, Magazine Luiza, Mercado Livre, and Shopee.
+Python toolkit that converts Brazilian e-commerce product links into affiliate links through a unified interface. Supports Amazon, Magazine Luiza, Mercado Livre, Shopee, and Terabyte.
 
 ## Supported Platforms
 
@@ -10,6 +10,7 @@ Python toolkit that converts Brazilian e-commerce product links into affiliate l
 | Magazine Luiza | `MagaluAffiliateClient` | `magalu_affiliate.py` |
 | Mercado Livre | `MercadoLivreAffiliateClient` | `ml_affiliate.py` |
 | Shopee BR | `ShopeeAffiliateClient` | `shopee_affiliate.py` |
+| Terabyte | `TerabyteAffiliateClient` | `terabyte_affiliate.py` |
 
 Each client exposes a `link_converter(url)` method that returns the affiliate link, or `""` if the URL is invalid or unrelated to the platform.
 
@@ -39,6 +40,7 @@ MAGALU_STORE_NAME=your-store-name
 SHOPEE_APP_ID=your-app-id
 SHOPEE_API_SECRET=your-api-secret
 ML_TAG=your-ml-tag
+TERABYTE_TAG=your-6-digit-tag
 ```
 
 ### Where to find each credential
@@ -47,6 +49,7 @@ ML_TAG=your-ml-tag
 - **MAGALU_STORE_NAME** — Your Magazine Você store slug found in your affiliate dashboard URL
 - **SHOPEE_APP_ID / SHOPEE_API_SECRET** — Generated in the [Shopee Affiliate Open Platform](https://affiliate.shopee.com.br/)
 - **ML_TAG** — Your Mercado Livre affiliate username/tag, found in your affiliate dashboard
+- **TERABYTE_TAG** — Your 6-digit Terabyte affiliate ID, found in your affiliate dashboard
 
 ## Mercado Livre — First-time Setup
 
@@ -101,6 +104,11 @@ shopee = ShopeeAffiliateClient(
     api_secret=os.environ["SHOPEE_API_SECRET"]
 )
 print(shopee.link_converter("https://shopee.com.br/..."))
+
+# Terabyte
+from terabyte_affiliate import TerabyteAffiliateClient
+terabyte = TerabyteAffiliateClient(tag=os.environ["TERABYTE_TAG"])
+print(terabyte.link_converter("https://www.terabyteshop.com.br/produto/34699/..."))
 ```
 
 ## Running Tests
