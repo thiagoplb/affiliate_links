@@ -40,7 +40,7 @@ class AuthContextManager:
             context = pw.chromium.launch_persistent_context(
                 user_data_dir=self._profile_dir,
                 channel="chrome",
-                headless=True,
+                headless=False,
                 no_viewport=True,
                 slow_mo=200,
                 args=["--disable-blink-features=AutomationControlled"],
